@@ -133,3 +133,285 @@ class Employee {
     print("15% Annual Bonus: $bonus");
   }
 }
+
+// Q6: Secure Bank Account
+
+class BankAccounts {
+  double _balance;
+
+  // Constructor
+  BankAccounts(this._balance);
+
+  // Getter
+  double getBalance() {
+    return _balance;
+  }
+
+  // Deposit Method
+  void deposit(double amount) {
+    if (amount > 0) {
+      _balance += amount;
+      print("Successfully Deposited: $amount");
+      print("Updated Balance: $_balance");
+    } else {
+      print("Invalid Deposit Amount!");
+    }
+  }
+
+  // Withdrawal Method
+  void withdraw(double amount) {
+    if (amount > 0 && amount <= _balance) {
+      _balance -= amount;
+      print("Successfully Withdrawn: $amount");
+      print("Remaining Balance: $_balance");
+    } else if (amount > _balance) {
+      print("Insufficient Balance!");
+    } else {
+      print("Invalid Withdrawal Amount!");
+    }
+  }
+}
+
+// Q7: Student Marks Protection
+
+class Students {
+  double _marks;
+
+  // Constructor
+  Students(this._marks);
+
+  // Getter
+  double getMarks() {
+    return _marks;
+  }
+
+  // Setter
+  void setMarks(double marks) {
+    if (marks >= 0 && marks <= 100) {
+      _marks = marks;
+      print("Marks Successfully Updated!");
+    } else {
+      print("Invalid Marks! Enter marks between 0 and 100.");
+    }
+  }
+
+  // Display Marks
+  void displayMarks() {
+    print("Student Marks: $_marks");
+  }
+}
+
+// Q8: ATM Machine
+
+class ATM {
+  int _pin;
+  double _balance;
+
+  // Constructor
+  ATM(this._pin, this._balance);
+
+  // Verify PIN
+  bool verifyPin(int enteredPin) {
+    if (enteredPin == _pin) {
+      print("Correct PIN! Access Granted.");
+      return true;
+    } else {
+      print("Incorrect PIN! Access Denied.");
+      return false;
+    }
+  }
+
+  // Withdrawal Method
+  void withdraw(int enteredPin, double amount) {
+    if (verifyPin(enteredPin)) {
+      if (amount > 0 && amount <= _balance) {
+        _balance -= amount;
+
+        print("Successfully Withdrawn: $amount");
+        print("Remaining Balance: $_balance");
+      } else if (amount > _balance) {
+        print("Insufficient Balance!");
+      } else {
+        print("Invalid Withdrawal Amount!");
+      }
+    }
+  }
+
+  // Display Balance
+  void displayBalance() {
+    print("Current Balance: $_balance");
+  }
+}
+
+class Employees {
+  String _name;
+  double _salary;
+
+  Employees(this._name, this._salary);
+
+  // Getter for name
+  String get name {
+    return _name;
+  }
+
+  // Setter for name
+  set name(String newName) {
+    _name = newName;
+  }
+
+  // Getter for salary
+  double get salary {
+    return _salary;
+  }
+
+  // Setter for salary
+  set salary(double newSalary) {
+    if (newSalary >= 0) {
+      _salary = newSalary;
+    } else {
+      print("Salary cannot be negative!");
+    }
+  }
+
+  void displayEmployee() {
+    print("Employee Name: $_name");
+    print("Employee Salary: $_salary");
+  }
+}
+
+class Wallet {
+  double _balance;
+
+  Wallet(this._balance);
+
+  // Getter to check balance
+  double get balance {
+    return _balance;
+  }
+
+  // Add money
+  void addMoney(double amount) {
+    if (amount > 0) {
+      _balance += amount;
+      print("$amount added successfully!");
+    } else {
+      print("Invalid amount!");
+    }
+  }
+
+  // Purchase an item
+  void purchase(double price) {
+    if (price <= 0) {
+      print("Invalid purchase amount!");
+    } else if (price <= _balance) {
+      _balance -= price;
+      print("Purchase successful!");
+    } else {
+      print("Insufficient funds!");
+    }
+  }
+
+  // Display balance
+  void checkBalance() {
+    print("Wallet Balance: $_balance");
+  }
+}
+
+//Task 11:
+class Animal {
+  void eat() {
+    print("Animal is eating.");
+  }
+}
+
+class Dog extends Animal {
+  void bark() {
+    print("Dog is barking.");
+  }
+}
+
+//Task 12:
+
+class Grandfather {
+  void land() {
+    print("Grandfather owns land.");
+  }
+}
+
+class Father extends Grandfather {
+  void car() {
+    print("Father owns a car.");
+  }
+}
+
+class Son extends Father {
+  void bike() {
+    print("Son owns a bike.");
+  }
+}
+
+//Task 13:
+
+class Vehicle {
+  void startEngine() {
+    print("Vehicle engine started.");
+  }
+}
+
+class Cars extends Vehicle {
+  void drive() {
+    print("Car is driving.");
+  }
+}
+
+class Bike extends Vehicle {
+  void ride() {
+    print("Bike is riding.");
+  }
+}
+
+class Truck extends Vehicle {
+  void load() {
+    print("Truck is loading goods.");
+  }
+}
+
+//Task 15:
+// Parent Class
+class Person {
+  String name;
+  int age;
+
+  Person(this.name, this.age);
+
+  void displayPerson() {
+    print("Name: $name");
+    print("Age: $age");
+  }
+}
+
+class Student1 extends Person {
+  Student1(String name, int age) : super(name, age);
+
+  void study() {
+    print("$name is studying.");
+  }
+}
+
+class Teacher extends Person {
+  Teacher(String name, int age) : super(name, age);
+
+  void teach() {
+    print("$name is teaching.");
+  }
+}
+
+mixin CanTeach {
+  void teachStudents() {
+    print("Teaching students.");
+  }
+}
+
+class TeachingAssistant extends Student1 with CanTeach {
+  TeachingAssistant(String name, int age) : super(name, age);
+}

@@ -67,4 +67,135 @@ void main() {
 
   emp1.displayInfo();
   emp1.calculateBonus();
+
+  // Q6: Secure Bank Account
+
+  print("===== Q6: SECURE BANK ACCOUNT =====");
+
+  BankAccounts bankAccounts = BankAccounts(50000);
+
+  print("Current Balance: ${bankAccounts.getBalance()}");
+
+  bankAccounts.deposit(10000);
+
+  bankAccounts.withdraw(15000);
+
+  bankAccounts.withdraw(100000);
+
+  // Q7: Student Marks Protection
+
+  print("\n===== Q7: STUDENT MARKS PROTECTION =====");
+
+  Students students = Students(75);
+
+  students.displayMarks();
+
+  students.setMarks(90);
+
+  students.displayMarks();
+
+  students.setMarks(120);
+
+  students.displayMarks();
+
+  // Q8: ATM Machine
+
+  print("\n===== Q8: ATM MACHINE =====");
+
+  ATM atm = ATM(2245, 50000);
+
+  // Correct PIN
+  atm.withdraw(2245, 10000);
+
+  // Incorrect PIN
+  atm.withdraw(1234, 5000);
+
+  // Insufficient Balance
+  atm.withdraw(2245, 100000);
+
+  // Display Remaining Balance
+  atm.displayBalance();
+
+  Employees emp = Employees("Masaud", 50000);
+
+  emp.displayEmployee();
+
+  print("\nUpdating Employee Information:");
+
+  emp.name = "Ahmad";
+  emp.salary = 60000;
+
+  emp.displayEmployee();
+
+  print("\nTrying Negative Salary:");
+
+  emp.salary = -5000;
+
+  emp.displayEmployee();
+
+  Wallet myWallet = Wallet(5000);
+
+  // Initial balance
+  myWallet.checkBalance();
+
+  // Add money
+  myWallet.addMoney(2000);
+
+  // Purchase an item
+  myWallet.purchase(3000);
+
+  // Check remaining balance
+  myWallet.checkBalance();
+
+  // Try purchasing an expensive item
+  myWallet.purchase(10000);
+
+  // Final balance
+  myWallet.checkBalance();
+
+  Dog dog = Dog();
+
+  dog.eat();
+  dog.bark();
+
+  Son son = Son();
+  son.land();
+
+  son.car();
+  son.bike();
+
+  Cars car = Cars();
+  car.startEngine();
+  car.drive();
+
+  print("----------------");
+
+  // Bike object
+  Bike bike = Bike();
+  bike.startEngine();
+  bike.ride();
+
+  print("----------------");
+
+  // Truck object
+  Truck truck = Truck();
+  truck.startEngine();
+  truck.load();
+
+  Student1 s1 = Student1("Ahmad", 21);
+  s1.displayPerson();
+  s1.study();
+
+  print("---------------");
+
+  Teacher t1 = Teacher("Ali", 35);
+  t1.displayPerson();
+  t1.teach();
+
+  print("---------------");
+
+  TeachingAssistant ta1 = TeachingAssistant("Masaud", 22);
+  ta1.displayPerson();
+  ta1.study();
+  ta1.teachStudents();
 }
