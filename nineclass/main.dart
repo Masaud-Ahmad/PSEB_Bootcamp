@@ -198,4 +198,55 @@ void main() {
   ta1.displayPerson();
   ta1.study();
   ta1.teachStudents();
+
+  Dogs dogs = Dogs();
+  dogs.makeSound();
+
+  Cat cat = Cat();
+  cat.makeSound();
+
+  Cow cow = Cow();
+  cow.makeSound();
+
+  Payment payment;
+
+  payment = JazzCash();
+  payment.pay();
+
+  payment = EasyPaisa();
+  payment.pay();
+
+  payment = CreditCard();
+  payment.pay();
+
+  //circle Object
+  Circle circle = Circle(5);
+  circle.calculateArea();
+
+  print("----------------");
+
+  // Rectangle Object
+  Rectangle rectangle = Rectangle(10, 5);
+  rectangle.calculateArea();
+
+  print("----------------");
+
+  // Square Object
+  Square square = Square(4);
+  square.calculateArea();
+
+  Manager manager = Manager(100000);
+  manager.calculateBonus();
+
+  print("----------------");
+
+  // Developer Object
+  Developer developer = Developer(80000);
+  developer.calculateBonus();
+
+  print("----------------");
+
+  // Intern Object
+  Intern intern = Intern(30000);
+  intern.calculateBonus();
 }

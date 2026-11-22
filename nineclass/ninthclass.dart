@@ -415,3 +415,148 @@ mixin CanTeach {
 class TeachingAssistant extends Student1 with CanTeach {
   TeachingAssistant(String name, int age) : super(name, age);
 }
+
+class Animals {
+  void makeSound() {
+    print("Animal makes a sound.");
+  }
+}
+
+class Dogs extends Animals {
+  @override
+  void makeSound() {
+    print("Dog says: Woof Woof!");
+  }
+}
+
+class Cat extends Animals {
+  @override
+  void makeSound() {
+    print("Cat says: Meow Meow!");
+  }
+}
+
+class Cow extends Animals {
+  @override
+  void makeSound() {
+    print("Cow says: Moo Moo!");
+  }
+}
+
+class Payment {
+  void pay() {
+    print("Making a payment.");
+  }
+}
+
+class JazzCash extends Payment {
+  @override
+  void pay() {
+    print("Payment through JazzCash.");
+  }
+}
+
+class EasyPaisa extends Payment {
+  @override
+  void pay() {
+    print("Payment through EasyPaisa.");
+  }
+}
+
+class CreditCard extends Payment {
+  @override
+  void pay() {
+    print("Payment through Credit Card.");
+  }
+}
+
+// Parent Class
+class Shape {
+  void calculateArea() {
+    print("Calculating Shape Area");
+  }
+}
+
+// Child Class 1
+class Circle extends Shape {
+  double radius;
+
+  Circle(this.radius);
+
+  @override
+  void calculateArea() {
+    double area = 3.14 * radius * radius;
+    print("Circle Area: $area");
+  }
+}
+
+// Child Class 2
+class Rectangle extends Shape {
+  double length;
+  double width;
+
+  Rectangle(this.length, this.width);
+
+  @override
+  void calculateArea() {
+    double area = length * width;
+    print("Rectangle Area: $area");
+  }
+}
+
+// Child Class 3
+class Square extends Shape {
+  double side;
+
+  Square(this.side);
+
+  @override
+  void calculateArea() {
+    double area = side * side;
+    print("Square Area: $area");
+  }
+}
+
+// Parent Class
+class EmployeeBonus {
+  double salary;
+
+  EmployeeBonus(this.salary);
+
+  void calculateBonus() {
+    print("Calculating Employee Bonus");
+  }
+}
+
+// Child Class 1
+class Manager extends EmployeeBonus {
+  Manager(double salary) : super(salary);
+
+  @override
+  void calculateBonus() {
+    double bonus = salary * 0.20;
+    print("Manager Bonus: $bonus");
+  }
+}
+
+// Child Class 2
+class Developer extends EmployeeBonus {
+  Developer(double salary) : super(salary);
+
+  @override
+  void calculateBonus() {
+    double bonus = salary * 0.15;
+    print("Developer Bonus: $bonus");
+  }
+}
+
+// Child Class 3
+class Intern extends EmployeeBonus {
+  Intern(double salary) : super(salary);
+
+  @override
+  void calculateBonus() {
+    double bonus = salary * 0.05;
+    print("Intern Bonus: $bonus");
+  }
+}
