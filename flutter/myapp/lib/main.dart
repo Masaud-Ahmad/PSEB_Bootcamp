@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/fifteen_sixteenclass.dart';
+import 'package:myapp/activityclass.dart';
 
 void main() {
-  runApp(MyContainer());
+  runApp(SecondScreen());
 }
