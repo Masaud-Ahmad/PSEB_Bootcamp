@@ -123,7 +123,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
             TextField(
               controller: authorController,
               decoration: const InputDecoration(
-                labelText: "Book Author",
+                labelText: "Author Name",
                 prefixIcon: Icon(Icons.person),
                 border: OutlineInputBorder(),
               ),
