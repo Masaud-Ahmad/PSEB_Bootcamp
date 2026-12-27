@@ -11,6 +11,22 @@ class ReadScreen extends StatefulWidget {
 }
 
 class _ReadScreenState extends State<ReadScreen> {
+  Future<void> deleteBook(String id) async {
+    try {
+      await FirebaseFirestore.instance.collection('books').doc(id).delete();
+
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Book Deleted Successfully")),
+      );
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Delete Error: $e")));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -127,6 +143,7 @@ class _ReadScreenState extends State<ReadScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => UpdateScreen(
+                                id: book.id,
                                 name: book['name'],
                                 price: book['price'].toString(),
                                 author: book['author'],
@@ -192,13 +209,27 @@ class _ReadScreenState extends State<ReadScreen> {
 
                                   const SizedBox(height: 12),
 
-                                  Text(
-                                    'Rs. ${book['price']}',
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF536DFE),
-                                    ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'Rs. ${book['price']}',
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xFF536DFE),
+                                        ),
+                                      ),
+
+                                      IconButton(
+                                        onPressed: () => deleteBook(book.id),
+                                        icon: const Icon(
+                                          Icons.delete,
+                                          color: Colors.red,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),

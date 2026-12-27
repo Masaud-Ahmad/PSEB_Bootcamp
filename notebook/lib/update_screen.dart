@@ -1,7 +1,9 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class UpdateScreen extends StatefulWidget {
   // Four variables from previous screen
+  final String id;
   final String name;
   final String price;
   final String author;
@@ -9,6 +11,7 @@ class UpdateScreen extends StatefulWidget {
 
   const UpdateScreen({
     super.key,
+    required this.id,
     required this.name,
     required this.price,
     required this.author,
@@ -38,17 +41,30 @@ class _UpdateScreenState extends State<UpdateScreen> {
   }
 
   // Update Button Function
-  void updateBook() {
-    String name = nameController.text;
-    String price = priceController.text;
-    String author = authorController.text;
-    String image = imageController.text;
+  Future<void> updateBook() async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('books')
+          .doc(widget.id)
+          .update({
+            'name': nameController.text.trim(),
+            'price': double.parse(priceController.text.trim()),
+            'author': authorController.text.trim(),
+            'image': imageController.text.trim(),
+          });
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text("$name Updated Successfully")));
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("${nameController.text} Updated Successfully")),
+      );
 
-    // Later you can send these values to Firestore
+      // ignore: use_build_context_synchronously
+      Navigator.pop(context);
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Error: $e")));
+    }
   }
 
   @override
